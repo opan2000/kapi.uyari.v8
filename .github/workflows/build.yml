@@ -3,7 +3,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Alfa Romeo 147 3D Gorunumlu 5 Kapili Proje v7
+      - name: Alfa Romeo 147 3D 5 Kapili USB Seri Proje Olustur v9
         run: |
           mkdir -p app/src/main/java/com/orneksirket/kapiuyari
           mkdir -p app/src/main/res/xml
@@ -55,8 +55,8 @@ jobs:
                   applicationId "com.orneksirket.kapiuyari"
                   minSdk 24
                   targetSdk 33
-                  versionCode 7
-                  versionName "1.6"
+                  versionCode 9
+                  versionName "1.8"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -120,223 +120,204 @@ jobs:
           cat << 'EOF' > app/src/main/res/drawable/arac_govde.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
 
-              <!-- Dis Kontur Golgesi -->
-              <path android:fillColor="#55000000"
-                  android:pathData="M148,40 Q200,28 252,40 Q272,54 275,92 L277,288 Q275,332 250,346 Q200,358 150,346 Q125,332 123,288 L125,92 Q128,54 148,40 Z"/>
-
-              <!-- Yan Aynalar (3D Govde Rengi) -->
-              <path android:fillColor="#3A3F47" android:strokeColor="#CFD8DC" android:strokeWidth="1.5"
-                  android:pathData="M128,136 L106,142 Q102,145 105,150 L128,148 Z"/>
-              <path android:fillColor="#3A3F47" android:strokeColor="#CFD8DC" android:strokeWidth="1.5"
-                  android:pathData="M272,136 L294,142 Q298,145 295,150 L272,148 Z"/>
-
-              <!-- Ana Govde (Metalik Koyu Gri 3D Degrade) -->
-              <path android:strokeColor="#ECEFF1" android:strokeWidth="2.2"
-                  android:pathData="M150,42 Q200,30 250,42 Q269,56 272,94 L273,286 Q271,329 248,342 Q200,353 152,342 Q129,329 127,286 L128,94 Q131,56 150,42 Z">
+              <path android:strokeColor="#B0BEC5" android:strokeWidth="1.2"
+                  android:pathData="M95,100 L79,105 Q76,108 78,113 L95,111 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="127" android:y1="40" android:endX="273" android:y2="350">
-                          <item android:offset="0.0" android:color="#2C3036"/>
-                          <item android:offset="0.35" android:color="#545B66"/>
-                          <item android:offset="0.50" android:color="#68707D"/>
-                          <item android:offset="0.65" android:color="#4A5059"/>
-                          <item android:offset="1.0" android:color="#23262B"/>
+                      <gradient android:startX="78" android:startY="100" android:endX="95" android:endY="113" android:type="linear">
+                          <item android:offset="0.0" android:color="#546E7A"/>
+                          <item android:offset="1.0" android:color="#1C2026"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#B0BEC5" android:strokeWidth="1.2"
+                  android:pathData="M205,100 L221,105 Q224,108 222,113 L205,111 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:startX="222" android:startY="100" android:endX="205" android:endY="113" android:type="linear">
+                          <item android:offset="0.0" android:color="#546E7A"/>
+                          <item android:offset="1.0" android:color="#1C2026"/>
                       </gradient>
                   </aapt:attr>
               </path>
 
-              <!-- Kaput Yuzeyi ve Parlama -->
-              <path android:pathData="M144,50 Q200,40 256,50 L248,112 Q200,104 152,112 Z">
+              <path android:strokeColor="#ECEFF1" android:strokeWidth="2.0"
+                  android:pathData="M110,30 Q150,21 190,30 Q204,41 206,70 L207,218 Q206,250 187,260 Q150,268 113,260 Q94,250 93,218 L94,70 Q96,41 110,30 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="200" android:y1="42" android:endX="200" android:y2="112">
-                          <item android:offset="0.0" android:color="#6E7785"/>
-                          <item android:offset="1.0" android:color="#393E46"/>
+                      <gradient android:startX="93" android:startY="140" android:endX="207" android:endY="140" android:type="linear">
+                          <item android:offset="0.0" android:color="#181B20"/>
+                          <item android:offset="0.22" android:color="#373D47"/>
+                          <item android:offset="0.5" android:color="#545C69"/>
+                          <item android:offset="0.78" android:color="#373D47"/>
+                          <item android:offset="1.0" android:color="#181B20"/>
                       </gradient>
                   </aapt:attr>
               </path>
 
-              <!-- Alfa Romeo Scudetto (Ucgen Kirmizi-Krom Izgara) -->
-              <path android:fillColor="#B71C1C" android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
-                  android:pathData="M187,36 L213,36 L200,62 Z"/>
-              <path android:fillColor="#E0E0E0"
-                  android:pathData="M196,33 L204,33 L200,39 Z"/>
-
-              <!-- Kaput V-Kabartma Cizgileri -->
-              <path android:strokeColor="#90A4AE" android:strokeWidth="1.6" android:fillColor="#00000000"
-                  android:pathData="M187,62 L152,112 M213,62 L248,112"/>
-
-              <!-- On Farlar (Mercekli Xenon Efektli) -->
-              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="1"
-                  android:pathData="M138,53 Q155,46 172,52 L166,60 Q151,57 138,53 Z"/>
-              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="1"
-                  android:pathData="M262,53 Q245,46 228,52 L234,60 Q249,57 262,53 Z"/>
-
-              <!-- On Cam (3D Cam Degradesi) -->
-              <path android:strokeColor="#81D4FA" android:strokeWidth="1.6"
-                  android:pathData="M144,114 Q200,100 256,114 L246,158 Q200,150 154,158 Z">
+              <path android:pathData="M114,35 Q150,27 186,35 L192,84 Q150,75 108,84 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="144" android:y1="110" android:endX="256" android:y2="158">
-                          <item android:offset="0.0" android:color="#1C2833"/>
-                          <item android:offset="0.5" android:color="#34495E"/>
-                          <item android:offset="1.0" android:color="#17202A"/>
+                      <gradient android:startX="150" android:startY="27" android:endX="150" android:endY="84" android:type="linear">
+                          <item android:offset="0.0" android:color="#607D8B"/>
+                          <item android:offset="0.6" android:color="#37474F"/>
+                          <item android:offset="1.0" android:color="#263238"/>
                       </gradient>
                   </aapt:attr>
               </path>
 
-              <!-- Tavan Paneli (Metalik Parlama) -->
-              <path android:strokeColor="#78909C" android:strokeWidth="1.3"
-                  android:pathData="M155,163 L245,163 L241,262 L159,262 Z">
+              <path android:strokeColor="#90A4AE" android:strokeWidth="1.3" android:fillColor="#00000000"
+                  android:pathData="M141,47 L115,85 M159,47 L185,85"/>
+
+              <path android:fillColor="#B71C1C" android:strokeColor="#ECEFF1" android:strokeWidth="1.4"
+                  android:pathData="M140,26 L160,26 L150,47 Z"/>
+
+              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="0.8"
+                  android:pathData="M102,39 Q115,33 128,38 L124,45 Q112,43 102,39 Z"/>
+              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="0.8"
+                  android:pathData="M198,39 Q185,33 172,38 L176,45 Q188,43 198,39 Z"/>
+
+              <path android:strokeColor="#81D4FA" android:strokeWidth="1.2"
+                  android:pathData="M107,85 Q150,74 193,85 L186,118 Q150,111 114,118 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="155" android:y1="163" android:endX="245" android:y2="262">
-                          <item android:offset="0.0" android:color="#454C56"/>
-                          <item android:offset="0.5" android:color="#606975"/>
-                          <item android:offset="1.0" android:color="#373D45"/>
+                      <gradient android:startX="110" android:startY="80" android:endX="190" android:endY="118" android:type="linear">
+                          <item android:offset="0.0" android:color="#455A64"/>
+                          <item android:offset="0.45" android:color="#1C2833"/>
+                          <item android:offset="1.0" android:color="#0D1318"/>
                       </gradient>
                   </aapt:attr>
               </path>
 
-              <!-- Yan Camlar ve B-Sutunu -->
-              <path android:fillColor="#1A222B" android:strokeColor="#546E7A" android:strokeWidth="1"
-                  android:pathData="M134,138 L149,160 L149,260 L134,278 Z"/>
-              <path android:fillColor="#1A222B" android:strokeColor="#546E7A" android:strokeWidth="1"
-                  android:pathData="M266,138 L251,160 L251,260 L266,278 Z"/>
-              <path android:strokeColor="#2C3036" android:strokeWidth="4"
-                  android:pathData="M134,205 L149,205 M251,205 L266,205"/>
-
-              <!-- Arka Cam (147 Egimli Hatchback) -->
-              <path android:strokeColor="#81D4FA" android:strokeWidth="1.6"
-                  android:pathData="M159,267 L241,267 L250,310 Q200,318 150,310 Z">
+              <path android:strokeColor="#607D8B" android:strokeWidth="1.0"
+                  android:pathData="M115,121 L185,121 L182,197 L118,197 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="150" android:y1="267" android:endX="250" android:y2="315">
-                          <item android:offset="0.0" android:color="#1C2833"/>
-                          <item android:offset="0.5" android:color="#2E4053"/>
-                          <item android:offset="1.0" android:color="#17202A"/>
+                      <gradient android:startX="115" android:startY="155" android:endX="185" android:endY="155" android:type="linear">
+                          <item android:offset="0.0" android:color="#262B33"/>
+                          <item android:offset="0.5" android:color="#4A525E"/>
+                          <item android:offset="1.0" android:color="#262B33"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <!-- Arka Cam Silecegi -->
-              <path android:strokeColor="#CFD8DC" android:strokeWidth="2"
-                  android:pathData="M200,312 L226,306"/>
 
-              <!-- Arka Alfa Logosu ve Ince Yatay Stoplar -->
-              <path android:fillColor="#CFD8DC"
-                  android:pathData="M196,324 A4,4 0 1,0 204,324 A4,4 0 1,0 196,324 Z"/>
-              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.8"
-                  android:pathData="M138,328 L178,333 L175,340 L141,335 Z"/>
-              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.8"
-                  android:pathData="M262,328 L222,333 L225,340 L259,335 Z"/>
+              <path android:fillColor="#11161D" android:strokeColor="#546E7A" android:strokeWidth="0.8"
+                  android:pathData="M99,103 L111,119 L111,196 L99,210 Z"/>
+              <path android:fillColor="#11161D" android:strokeColor="#546E7A" android:strokeWidth="0.8"
+                  android:pathData="M201,103 L189,119 L189,196 L201,210 Z"/>
+
+              <path android:strokeColor="#81D4FA" android:strokeWidth="1.2"
+                  android:pathData="M118,200 L182,200 L189,233 Q150,240 111,233 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:startX="150" android:startY="200" android:endX="150" android:endY="238" android:type="linear">
+                          <item android:offset="0.0" android:color="#10161D"/>
+                          <item android:offset="1.0" android:color="#37474F"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <path android:fillColor="#B71C1C" android:strokeColor="#ECEFF1" android:strokeWidth="0.8"
+                  android:pathData="M147,242 L153,242 L153,248 L147,248 Z"/>
+
+              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.6"
+                  android:pathData="M102,249 L135,252 L133,257 L104,254 Z"/>
+              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.6"
+                  android:pathData="M198,249 L165,252 L167,257 L196,254 Z"/>
           </vector>
           EOF
 
           cat << 'EOF' > app/src/main/res/drawable/kapi_on_sol.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
-              <!-- Kapi Acilma Alani (Yari Saydam Kirmizi Yelpaze) -->
-              <path android:pathData="M128,144 L56,184 Q68,212 128,212 Z">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
+              <path android:pathData="M94,106 L34,142 Q55,166 94,162 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="128" android:y1="144" android:endX="56" android:y2="195">
-                          <item android:offset="0.0" android:color="#88FF1744"/>
-                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      <gradient android:startX="94" android:startY="106" android:endX="36" android:endY="155" android:type="linear">
+                          <item android:offset="0.0" android:color="#B3FF1744"/>
+                          <item android:offset="1.0" android:color="#1A990000"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
-                  android:pathData="M56,184 Q68,212 128,212"/>
-              <!-- Acik Kapi Kanadi ve Parlak Kirmizi Uyari Seridi -->
-              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
-                  android:pathData="M128,144 L54,182 L60,192 L128,155 Z"/>
+              <path android:fillColor="#262B33" android:strokeColor="#ECEFF1" android:strokeWidth="1.2"
+                  android:pathData="M94,105 L32,140 L37,148 L94,115 Z"/>
               <path android:fillColor="#FF1744"
-                  android:pathData="M122,150 L62,181 L65,186 L124,154 Z"/>
+                  android:pathData="M90,109 L37,140 L39,144 L90,113 Z"/>
           </vector>
           EOF
 
           cat << 'EOF' > app/src/main/res/drawable/kapi_on_sag.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
-              <path android:pathData="M272,144 L344,184 Q332,212 272,212 Z">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
+              <path android:pathData="M206,106 L266,142 Q245,166 206,162 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="272" android:y1="144" android:endX="344" android:y2="195">
-                          <item android:offset="0.0" android:color="#88FF1744"/>
-                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      <gradient android:startX="206" android:startY="106" android:endX="264" android:endY="155" android:type="linear">
+                          <item android:offset="0.0" android:color="#B3FF1744"/>
+                          <item android:offset="1.0" android:color="#1A990000"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
-                  android:pathData="M344,184 Q332,212 272,212"/>
-              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
-                  android:pathData="M272,144 L346,182 L340,192 L272,155 Z"/>
+              <path android:fillColor="#262B33" android:strokeColor="#ECEFF1" android:strokeWidth="1.2"
+                  android:pathData="M206,105 L268,140 L263,148 L206,115 Z"/>
               <path android:fillColor="#FF1744"
-                  android:pathData="M278,150 L338,181 L335,186 L276,154 Z"/>
+                  android:pathData="M210,109 L263,140 L261,144 L210,113 Z"/>
           </vector>
           EOF
 
           cat << 'EOF' > app/src/main/res/drawable/kapi_arka_sol.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
-              <path android:pathData="M128,216 L64,252 Q76,276 128,276 Z">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
+              <path android:pathData="M94,162 L40,194 Q60,215 94,212 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="128" android:y1="216" android:endX="64" android:y2="262">
-                          <item android:offset="0.0" android:color="#88FF1744"/>
-                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      <gradient android:startX="94" android:startY="162" android:endX="42" android:endY="206" android:type="linear">
+                          <item android:offset="0.0" android:color="#B3FF1744"/>
+                          <item android:offset="1.0" android:color="#1A990000"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
-                  android:pathData="M64,252 Q76,276 128,276"/>
-              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
-                  android:pathData="M128,216 L62,250 L68,260 L128,227 Z"/>
+              <path android:fillColor="#262B33" android:strokeColor="#ECEFF1" android:strokeWidth="1.2"
+                  android:pathData="M94,161 L38,192 L43,200 L94,171 Z"/>
               <path android:fillColor="#FF1744"
-                  android:pathData="M122,222 L70,249 L73,254 L124,226 Z"/>
+                  android:pathData="M90,165 L43,192 L45,196 L90,169 Z"/>
           </vector>
           EOF
 
           cat << 'EOF' > app/src/main/res/drawable/kapi_arka_sag.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
-              <path android:pathData="M272,216 L336,252 Q324,276 272,276 Z">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
+              <path android:pathData="M206,162 L260,194 Q240,215 206,212 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="272" android:y1="216" android:endX="336" android:y2="262">
-                          <item android:offset="0.0" android:color="#88FF1744"/>
-                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      <gradient android:startX="206" android:startY="162" android:endX="258" android:endY="206" android:type="linear">
+                          <item android:offset="0.0" android:color="#B3FF1744"/>
+                          <item android:offset="1.0" android:color="#1A990000"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
-                  android:pathData="M336,252 Q324,276 272,276"/>
-              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
-                  android:pathData="M272,216 L338,250 L332,260 L272,227 Z"/>
+              <path android:fillColor="#262B33" android:strokeColor="#ECEFF1" android:strokeWidth="1.2"
+                  android:pathData="M206,161 L262,192 L257,200 L206,171 Z"/>
               <path android:fillColor="#FF1744"
-                  android:pathData="M278,222 L330,249 L327,254 L276,226 Z"/>
+                  android:pathData="M210,165 L257,192 L255,196 L210,169 Z"/>
           </vector>
           EOF
 
           cat << 'EOF' > app/src/main/res/drawable/kapi_hatch.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
-              android:width="400dp" android:height="400dp"
-              android:viewportWidth="400" android:viewportHeight="400">
-              <path android:pathData="M150,342 L138,384 L262,384 L250,342 Z">
+              android:width="300dp" android:height="300dp"
+              android:viewportWidth="300" android:viewportHeight="300">
+              <path android:pathData="M113,260 L102,292 Q150,298 198,292 L187,260 Z">
                   <aapt:attr name="android:fillColor">
-                      <gradient android:type="linear" android:startX="200" android:y1="342" android:endX="200" android:y2="384">
-                          <item android:offset="0.0" android:color="#88FF1744"/>
-                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      <gradient android:startX="150" android:startY="260" android:endX="150" android:endY="295" android:type="linear">
+                          <item android:offset="0.0" android:color="#CCFF1744"/>
+                          <item android:offset="1.0" android:color="#1A990000"/>
                       </gradient>
                   </aapt:attr>
               </path>
-              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
-                  android:pathData="M150,342 L138,384 L262,384 L250,342"/>
-              <path android:fillColor="#FF1744" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
-                  android:pathData="M148,345 Q200,356 252,345 L249,356 Q200,367 151,356 Z"/>
+              <path android:fillColor="#FF1744" android:strokeColor="#FFFFFF" android:strokeWidth="1.4"
+                  android:pathData="M108,261 Q150,269 192,261 L189,271 Q150,279 111,271 Z"/>
           </vector>
           EOF
 
@@ -364,7 +345,7 @@ jobs:
                   }
 
                   val bilgi = TextView(this).apply {
-                      text = "Alfa Romeo 147 - 5 Kapı Uyarı Sistemi (2x)\n1. Adım iznini açın, ardından 2. Adım ile servisi başlatın."
+                      text = "Alfa Romeo 147 - 5 Kapı 3D Uyarı Sistemi\n1. Adım iznini açın, ardından 2. Adım ile servisi başlatın."
                       textSize = 16f
                       setPadding(0, 0, 0, 30)
                   }
@@ -446,7 +427,6 @@ jobs:
           import com.hoho.android.usbserial.driver.UsbSerialProber
           import com.hoho.android.usbserial.util.SerialInputOutputManager
           import java.util.concurrent.Executors
-          import kotlin.math.min
 
           class UsbKapiServisi : Service(), SerialInputOutputManager.Listener {
 
@@ -643,12 +623,10 @@ jobs:
                       } else {
                           WindowManager.LayoutParams.TYPE_PHONE
                       }
-
-                      val metrics = resources.displayMetrics
-                      val hedefBoyut = (min(metrics.widthPixels, metrics.heightPixels) * 0.90).toInt().coerceAtLeast(1000)
-
+                      val ekran = resources.displayMetrics
+                      val boyut = (minOf(ekran.widthPixels, ekran.heightPixels) * 0.90).toInt()
                       val params = WindowManager.LayoutParams(
-                          hedefBoyut, hedefBoyut, layoutFlag,
+                          boyut, boyut, layoutFlag,
                           WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
                           PixelFormat.TRANSLUCENT
                       ).apply { gravity = Gravity.CENTER }
@@ -691,5 +669,5 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Alfa147-KapiUyari-3D-v7
+          name: Alfa147-KapiUyari-3D-v9
           path: app/build/outputs/apk/debug/app-debug.apk
