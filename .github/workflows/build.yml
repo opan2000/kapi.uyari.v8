@@ -1,0 +1,695 @@
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Alfa Romeo 147 3D Gorunumlu 5 Kapili Proje v7
+        run: |
+          mkdir -p app/src/main/java/com/orneksirket/kapiuyari
+          mkdir -p app/src/main/res/xml
+          mkdir -p app/src/main/res/drawable
+
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+                  maven { url 'https://jitpack.io' }
+              }
+          }
+          rootProject.name = "Alfa147KapiUyari"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.0' apply false
+              id 'org.jetbrains.kotlin.android' version '1.9.20' apply false
+          }
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          kotlin.code.style=official
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > app/build.gradle
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+          android {
+              namespace 'com.orneksirket.kapiuyari'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.orneksirket.kapiuyari"
+                  minSdk 24
+                  targetSdk 33
+                  versionCode 7
+                  versionName "1.6"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          dependencies {
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'com.github.mik3y:usb-serial-for-android:3.8.0'
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/device_filter.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <usb-device vendor-id="1027" />
+              <usb-device vendor-id="9025" />
+              <usb-device vendor-id="6790" />
+              <usb-device vendor-id="4292" />
+              <usb-device vendor-id="1659" />
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+              <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+              <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+              <application
+                  android:allowBackup="true"
+                  android:label="Alfa 147 Kapı Uyarı"
+                  android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+                  <activity android:name=".MainActivity" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                          android:resource="@xml/device_filter" />
+                  </activity>
+
+                  <service
+                      android:name=".UsbKapiServisi"
+                      android:enabled="true"
+                      android:exported="true" />
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/arac_govde.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+
+              <!-- Dis Kontur Golgesi -->
+              <path android:fillColor="#55000000"
+                  android:pathData="M148,40 Q200,28 252,40 Q272,54 275,92 L277,288 Q275,332 250,346 Q200,358 150,346 Q125,332 123,288 L125,92 Q128,54 148,40 Z"/>
+
+              <!-- Yan Aynalar (3D Govde Rengi) -->
+              <path android:fillColor="#3A3F47" android:strokeColor="#CFD8DC" android:strokeWidth="1.5"
+                  android:pathData="M128,136 L106,142 Q102,145 105,150 L128,148 Z"/>
+              <path android:fillColor="#3A3F47" android:strokeColor="#CFD8DC" android:strokeWidth="1.5"
+                  android:pathData="M272,136 L294,142 Q298,145 295,150 L272,148 Z"/>
+
+              <!-- Ana Govde (Metalik Koyu Gri 3D Degrade) -->
+              <path android:strokeColor="#ECEFF1" android:strokeWidth="2.2"
+                  android:pathData="M150,42 Q200,30 250,42 Q269,56 272,94 L273,286 Q271,329 248,342 Q200,353 152,342 Q129,329 127,286 L128,94 Q131,56 150,42 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="127" android:y1="40" android:endX="273" android:y2="350">
+                          <item android:offset="0.0" android:color="#2C3036"/>
+                          <item android:offset="0.35" android:color="#545B66"/>
+                          <item android:offset="0.50" android:color="#68707D"/>
+                          <item android:offset="0.65" android:color="#4A5059"/>
+                          <item android:offset="1.0" android:color="#23262B"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Kaput Yuzeyi ve Parlama -->
+              <path android:pathData="M144,50 Q200,40 256,50 L248,112 Q200,104 152,112 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="200" android:y1="42" android:endX="200" android:y2="112">
+                          <item android:offset="0.0" android:color="#6E7785"/>
+                          <item android:offset="1.0" android:color="#393E46"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Alfa Romeo Scudetto (Ucgen Kirmizi-Krom Izgara) -->
+              <path android:fillColor="#B71C1C" android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+                  android:pathData="M187,36 L213,36 L200,62 Z"/>
+              <path android:fillColor="#E0E0E0"
+                  android:pathData="M196,33 L204,33 L200,39 Z"/>
+
+              <!-- Kaput V-Kabartma Cizgileri -->
+              <path android:strokeColor="#90A4AE" android:strokeWidth="1.6" android:fillColor="#00000000"
+                  android:pathData="M187,62 L152,112 M213,62 L248,112"/>
+
+              <!-- On Farlar (Mercekli Xenon Efektli) -->
+              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="1"
+                  android:pathData="M138,53 Q155,46 172,52 L166,60 Q151,57 138,53 Z"/>
+              <path android:fillColor="#E1F5FE" android:strokeColor="#90CAF9" android:strokeWidth="1"
+                  android:pathData="M262,53 Q245,46 228,52 L234,60 Q249,57 262,53 Z"/>
+
+              <!-- On Cam (3D Cam Degradesi) -->
+              <path android:strokeColor="#81D4FA" android:strokeWidth="1.6"
+                  android:pathData="M144,114 Q200,100 256,114 L246,158 Q200,150 154,158 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="144" android:y1="110" android:endX="256" android:y2="158">
+                          <item android:offset="0.0" android:color="#1C2833"/>
+                          <item android:offset="0.5" android:color="#34495E"/>
+                          <item android:offset="1.0" android:color="#17202A"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Tavan Paneli (Metalik Parlama) -->
+              <path android:strokeColor="#78909C" android:strokeWidth="1.3"
+                  android:pathData="M155,163 L245,163 L241,262 L159,262 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="155" android:y1="163" android:endX="245" android:y2="262">
+                          <item android:offset="0.0" android:color="#454C56"/>
+                          <item android:offset="0.5" android:color="#606975"/>
+                          <item android:offset="1.0" android:color="#373D45"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Yan Camlar ve B-Sutunu -->
+              <path android:fillColor="#1A222B" android:strokeColor="#546E7A" android:strokeWidth="1"
+                  android:pathData="M134,138 L149,160 L149,260 L134,278 Z"/>
+              <path android:fillColor="#1A222B" android:strokeColor="#546E7A" android:strokeWidth="1"
+                  android:pathData="M266,138 L251,160 L251,260 L266,278 Z"/>
+              <path android:strokeColor="#2C3036" android:strokeWidth="4"
+                  android:pathData="M134,205 L149,205 M251,205 L266,205"/>
+
+              <!-- Arka Cam (147 Egimli Hatchback) -->
+              <path android:strokeColor="#81D4FA" android:strokeWidth="1.6"
+                  android:pathData="M159,267 L241,267 L250,310 Q200,318 150,310 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="150" android:y1="267" android:endX="250" android:y2="315">
+                          <item android:offset="0.0" android:color="#1C2833"/>
+                          <item android:offset="0.5" android:color="#2E4053"/>
+                          <item android:offset="1.0" android:color="#17202A"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <!-- Arka Cam Silecegi -->
+              <path android:strokeColor="#CFD8DC" android:strokeWidth="2"
+                  android:pathData="M200,312 L226,306"/>
+
+              <!-- Arka Alfa Logosu ve Ince Yatay Stoplar -->
+              <path android:fillColor="#CFD8DC"
+                  android:pathData="M196,324 A4,4 0 1,0 204,324 A4,4 0 1,0 196,324 Z"/>
+              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.8"
+                  android:pathData="M138,328 L178,333 L175,340 L141,335 Z"/>
+              <path android:fillColor="#FF1744" android:strokeColor="#FF8A80" android:strokeWidth="0.8"
+                  android:pathData="M262,328 L222,333 L225,340 L259,335 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/kapi_on_sol.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+              <!-- Kapi Acilma Alani (Yari Saydam Kirmizi Yelpaze) -->
+              <path android:pathData="M128,144 L56,184 Q68,212 128,212 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="128" android:y1="144" android:endX="56" android:y2="195">
+                          <item android:offset="0.0" android:color="#88FF1744"/>
+                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
+                  android:pathData="M56,184 Q68,212 128,212"/>
+              <!-- Acik Kapi Kanadi ve Parlak Kirmizi Uyari Seridi -->
+              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
+                  android:pathData="M128,144 L54,182 L60,192 L128,155 Z"/>
+              <path android:fillColor="#FF1744"
+                  android:pathData="M122,150 L62,181 L65,186 L124,154 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/kapi_on_sag.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+              <path android:pathData="M272,144 L344,184 Q332,212 272,212 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="272" android:y1="144" android:endX="344" android:y2="195">
+                          <item android:offset="0.0" android:color="#88FF1744"/>
+                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
+                  android:pathData="M344,184 Q332,212 272,212"/>
+              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
+                  android:pathData="M272,144 L346,182 L340,192 L272,155 Z"/>
+              <path android:fillColor="#FF1744"
+                  android:pathData="M278,150 L338,181 L335,186 L276,154 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/kapi_arka_sol.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+              <path android:pathData="M128,216 L64,252 Q76,276 128,276 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="128" android:y1="216" android:endX="64" android:y2="262">
+                          <item android:offset="0.0" android:color="#88FF1744"/>
+                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
+                  android:pathData="M64,252 Q76,276 128,276"/>
+              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
+                  android:pathData="M128,216 L62,250 L68,260 L128,227 Z"/>
+              <path android:fillColor="#FF1744"
+                  android:pathData="M122,222 L70,249 L73,254 L124,226 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/kapi_arka_sag.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+              <path android:pathData="M272,216 L336,252 Q324,276 272,276 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="272" android:y1="216" android:endX="336" android:y2="262">
+                          <item android:offset="0.0" android:color="#88FF1744"/>
+                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
+                  android:pathData="M336,252 Q324,276 272,276"/>
+              <path android:fillColor="#373C44" android:strokeColor="#ECEFF1" android:strokeWidth="1.5"
+                  android:pathData="M272,216 L338,250 L332,260 L272,227 Z"/>
+              <path android:fillColor="#FF1744"
+                  android:pathData="M278,222 L330,249 L327,254 L276,226 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/kapi_hatch.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="400dp" android:height="400dp"
+              android:viewportWidth="400" android:viewportHeight="400">
+              <path android:pathData="M150,342 L138,384 L262,384 L250,342 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:type="linear" android:startX="200" android:y1="342" android:endX="200" android:y2="384">
+                          <item android:offset="0.0" android:color="#88FF1744"/>
+                          <item android:offset="1.0" android:color="#22FF1744"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#FF5252" android:strokeWidth="1.5" android:fillColor="#00000000"
+                  android:pathData="M150,342 L138,384 L262,384 L250,342"/>
+              <path android:fillColor="#FF1744" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
+                  android:pathData="M148,345 Q200,356 252,345 L249,356 Q200,367 151,356 Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/orneksirket/kapiuyari/MainActivity.kt
+          package com.orneksirket.kapiuyari
+
+          import android.content.Intent
+          import android.net.Uri
+          import android.os.Build
+          import android.os.Bundle
+          import android.provider.Settings
+          import android.widget.Button
+          import android.widget.LinearLayout
+          import android.widget.TextView
+          import android.widget.Toast
+          import androidx.appcompat.app.AppCompatActivity
+
+          class MainActivity : AppCompatActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+
+                  val layout = LinearLayout(this).apply {
+                      orientation = LinearLayout.VERTICAL
+                      setPadding(50, 50, 50, 50)
+                  }
+
+                  val bilgi = TextView(this).apply {
+                      text = "Alfa Romeo 147 - 5 Kapı Uyarı Sistemi (2x)\n1. Adım iznini açın, ardından 2. Adım ile servisi başlatın."
+                      textSize = 16f
+                      setPadding(0, 0, 0, 30)
+                  }
+
+                  val btnOverlay = Button(this).apply {
+                      text = "1. ADIM: Üstte Gösterme İznini Aç"
+                      setOnClickListener {
+                          if (!Settings.canDrawOverlays(this@MainActivity)) {
+                              startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                          } else {
+                              Toast.makeText(this@MainActivity, "Üstte gösterme izni zaten açık!", Toast.LENGTH_SHORT).show()
+                          }
+                      }
+                  }
+
+                  val btnServis = Button(this).apply {
+                      text = "2. ADIM: USB Servisini Başlat / Bağlan"
+                      setOnClickListener {
+                          if (!Settings.canDrawOverlays(this@MainActivity)) {
+                              Toast.makeText(this@MainActivity, "Önce 1. Adım iznini açmalısınız!", Toast.LENGTH_LONG).show()
+                          } else {
+                              servisiBaslat()
+                          }
+                      }
+                  }
+
+                  layout.addView(bilgi)
+                  layout.addView(btnOverlay)
+                  layout.addView(btnServis)
+                  setContentView(layout)
+              }
+
+              private fun servisiBaslat() {
+                  try {
+                      val intent = Intent(this, UsbKapiServisi::class.java)
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          startForegroundService(intent)
+                      } else {
+                          startService(intent)
+                      }
+                      Toast.makeText(this, "USB Servisi Aktif!", Toast.LENGTH_SHORT).show()
+                  } catch (e: Exception) {
+                      try {
+                          startService(Intent(this, UsbKapiServisi::class.java))
+                          Toast.makeText(this, "USB Servisi Başlatıldı!", Toast.LENGTH_SHORT).show()
+                      } catch (ex: Exception) {
+                          Toast.makeText(this, "Hata: ${ex.message}", Toast.LENGTH_LONG).show()
+                      }
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/orneksirket/kapiuyari/UsbKapiServisi.kt
+          package com.orneksirket.kapiuyari
+
+          import android.app.NotificationChannel
+          import android.app.NotificationManager
+          import android.app.PendingIntent
+          import android.app.Service
+          import android.content.BroadcastReceiver
+          import android.content.Context
+          import android.content.Intent
+          import android.content.IntentFilter
+          import android.graphics.PixelFormat
+          import android.hardware.usb.UsbDevice
+          import android.hardware.usb.UsbManager
+          import android.os.Build
+          import android.os.Handler
+          import android.os.IBinder
+          import android.os.Looper
+          import android.view.Gravity
+          import android.view.View
+          import android.view.WindowManager
+          import android.widget.FrameLayout
+          import android.widget.ImageView
+          import androidx.core.app.NotificationCompat
+          import com.hoho.android.usbserial.driver.UsbSerialPort
+          import com.hoho.android.usbserial.driver.UsbSerialProber
+          import com.hoho.android.usbserial.util.SerialInputOutputManager
+          import java.util.concurrent.Executors
+          import kotlin.math.min
+
+          class UsbKapiServisi : Service(), SerialInputOutputManager.Listener {
+
+              private var windowManager: WindowManager? = null
+              private var anaKapsayici: FrameLayout? = null
+              private var ekranAcikMi = false
+
+              private lateinit var imgOnSol: ImageView
+              private lateinit var imgOnSag: ImageView
+              private lateinit var imgArkaSol: ImageView
+              private lateinit var imgArkaSag: ImageView
+              private lateinit var imgHatch: ImageView
+
+              private var usbIoManager: SerialInputOutputManager? = null
+              private var serialPort: UsbSerialPort? = null
+              private val veriTamponu = StringBuilder()
+              private val mainHandler = Handler(Looper.getMainLooper())
+
+              private val ACTION_USB_PERMISSION = "com.orneksirket.kapiuyari.USB_PERMISSION"
+
+              private val usbReceiver = object : BroadcastReceiver() {
+                  override fun onReceive(context: Context, intent: Intent) {
+                      when (intent.action) {
+                          ACTION_USB_PERMISSION -> {
+                              if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) {
+                                  usbBaglan()
+                              }
+                          }
+                          UsbManager.ACTION_USB_DEVICE_ATTACHED -> usbBaglan()
+                          UsbManager.ACTION_USB_DEVICE_DETACHED -> {
+                              baglantiyiKapat()
+                              mainHandler.post { durumGuncelle("00000") }
+                          }
+                          "com.orneksirket.kapiuyari.TEST" -> {
+                              val veri = intent.getStringExtra("veri") ?: "00000"
+                              mainHandler.post { durumGuncelle(veri) }
+                          }
+                      }
+                  }
+              }
+
+              override fun onCreate() {
+                  super.onCreate()
+                  bildirimBaslat()
+                  windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+                  katmanlariHazirla()
+
+                  val filter = IntentFilter().apply {
+                      addAction(ACTION_USB_PERMISSION)
+                      addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
+                      addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+                      addAction("com.orneksirket.kapiuyari.TEST")
+                  }
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                      registerReceiver(usbReceiver, filter, Context.RECEIVER_EXPORTED)
+                  } else {
+                      registerReceiver(usbReceiver, filter)
+                  }
+
+                  usbBaglan()
+              }
+
+              override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+                  bildirimBaslat()
+                  usbBaglan()
+                  return START_NOT_STICKY
+              }
+
+              private fun bildirimBaslat() {
+                  try {
+                      val kanalId = "kapi_usb_servis"
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          val kanal = NotificationChannel(kanalId, "Kapı Uyarı USB Servisi", NotificationManager.IMPORTANCE_LOW)
+                          getSystemService(NotificationManager::class.java).createNotificationChannel(kanal)
+                      }
+                      val bildirim = NotificationCompat.Builder(this, kanalId)
+                          .setContentTitle("Alfa 147 Kapı Uyarı Aktif")
+                          .setContentText("Arduino USB seri veri bekleniyor...")
+                          .setSmallIcon(android.R.mipmap.sym_def_app_icon)
+                          .build()
+                      startForeground(1, bildirim)
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun katmanlariHazirla() {
+                  anaKapsayici = FrameLayout(this)
+                  val tamBoyut = FrameLayout.LayoutParams(
+                      FrameLayout.LayoutParams.MATCH_PARENT,
+                      FrameLayout.LayoutParams.MATCH_PARENT
+                  )
+
+                  val govde = ImageView(this).apply {
+                      setImageResource(R.drawable.arac_govde)
+                      scaleType = ImageView.ScaleType.FIT_CENTER
+                  }
+                  anaKapsayici?.addView(govde, tamBoyut)
+
+                  imgOnSol = ImageView(this).apply { setImageResource(R.drawable.kapi_on_sol); visibility = View.INVISIBLE; scaleType = ImageView.ScaleType.FIT_CENTER }
+                  imgOnSag = ImageView(this).apply { setImageResource(R.drawable.kapi_on_sag); visibility = View.INVISIBLE; scaleType = ImageView.ScaleType.FIT_CENTER }
+                  imgArkaSol = ImageView(this).apply { setImageResource(R.drawable.kapi_arka_sol); visibility = View.INVISIBLE; scaleType = ImageView.ScaleType.FIT_CENTER }
+                  imgArkaSag = ImageView(this).apply { setImageResource(R.drawable.kapi_arka_sag); visibility = View.INVISIBLE; scaleType = ImageView.ScaleType.FIT_CENTER }
+                  imgHatch = ImageView(this).apply { setImageResource(R.drawable.kapi_hatch); visibility = View.INVISIBLE; scaleType = ImageView.ScaleType.FIT_CENTER }
+
+                  anaKapsayici?.addView(imgOnSol, tamBoyut)
+                  anaKapsayici?.addView(imgOnSag, tamBoyut)
+                  anaKapsayici?.addView(imgArkaSol, tamBoyut)
+                  anaKapsayici?.addView(imgArkaSag, tamBoyut)
+                  anaKapsayici?.addView(imgHatch, tamBoyut)
+              }
+
+              private fun usbBaglan() {
+                  if (serialPort != null) return
+                  val manager = getSystemService(Context.USB_SERVICE) as UsbManager
+                  val availableDrivers = UsbSerialProber.getDefaultProber().findAllDrivers(manager)
+                  if (availableDrivers.isEmpty()) return
+
+                  val driver = availableDrivers[0]
+                  val device: UsbDevice = driver.device
+
+                  if (!manager.hasPermission(device)) {
+                      val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+                      val pi = PendingIntent.getBroadcast(this, 0, Intent(ACTION_USB_PERMISSION), flags)
+                      manager.requestPermission(device, pi)
+                      return
+                  }
+
+                  val connection = manager.openDevice(device) ?: return
+                  try {
+                      serialPort = driver.ports[0]
+                      serialPort?.open(connection)
+                      serialPort?.setParameters(9600, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE)
+                      usbIoManager = SerialInputOutputManager(serialPort, this)
+                      Executors.newSingleThreadExecutor().submit(usbIoManager)
+                  } catch (e: Exception) {
+                      baglantiyiKapat()
+                  }
+              }
+
+              override fun onNewData(data: ByteArray) {
+                  val gelen = String(data, Charsets.UTF_8)
+                  veriTamponu.append(gelen)
+
+                  var satirSonu = veriTamponu.indexOf("\n")
+                  while (satirSonu != -1) {
+                      val satir = veriTamponu.substring(0, satirSonu).trim()
+                      veriTamponu.delete(0, satirSonu + 1)
+                      if (satir.length >= 5) {
+                          val kod = satir.take(5)
+                          mainHandler.post { durumGuncelle(kod) }
+                      }
+                      satirSonu = veriTamponu.indexOf("\n")
+                  }
+              }
+
+              override fun onRunError(e: Exception) {
+                  baglantiyiKapat()
+              }
+
+              private fun baglantiyiKapat() {
+                  try { usbIoManager?.stop() } catch (_: Exception) {}
+                  usbIoManager = null
+                  try { serialPort?.close() } catch (_: Exception) {}
+                  serialPort = null
+              }
+
+              private fun durumGuncelle(kod: String) {
+                  if (kod.length < 5) return
+                  val onSol = kod[0] == '1'
+                  val onSag = kod[1] == '1'
+                  val arkaSol = kod[2] == '1'
+                  val arkaSag = kod[3] == '1'
+                  val hatch = kod[4] == '1'
+
+                  imgOnSol.visibility = if (onSol) View.VISIBLE else View.INVISIBLE
+                  imgOnSag.visibility = if (onSag) View.VISIBLE else View.INVISIBLE
+                  imgArkaSol.visibility = if (arkaSol) View.VISIBLE else View.INVISIBLE
+                  imgArkaSag.visibility = if (arkaSag) View.VISIBLE else View.INVISIBLE
+                  imgHatch.visibility = if (hatch) View.VISIBLE else View.INVISIBLE
+
+                  val herhangiBiriAcik = onSol || onSag || arkaSol || arkaSag || hatch
+                  if (herhangiBiriAcik && !ekranAcikMi) {
+                      pencereyiAc()
+                  } else if (!herhangiBiriAcik && ekranAcikMi) {
+                      pencereyiKapat()
+                  }
+              }
+
+              private fun pencereyiAc() {
+                  try {
+                      if (ekranAcikMi) return
+                      val layoutFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                          WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+                      } else {
+                          WindowManager.LayoutParams.TYPE_PHONE
+                      }
+
+                      val metrics = resources.displayMetrics
+                      val hedefBoyut = (min(metrics.widthPixels, metrics.heightPixels) * 0.90).toInt().coerceAtLeast(1000)
+
+                      val params = WindowManager.LayoutParams(
+                          hedefBoyut, hedefBoyut, layoutFlag,
+                          WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                          PixelFormat.TRANSLUCENT
+                      ).apply { gravity = Gravity.CENTER }
+                      windowManager?.addView(anaKapsayici, params)
+                      ekranAcikMi = true
+                  } catch (_: Exception) {}
+              }
+
+              private fun pencereyiKapat() {
+                  try {
+                      if (anaKapsayici != null) {
+                          if (anaKapsayici?.windowToken != null || ekranAcikMi) {
+                              windowManager?.removeViewImmediate(anaKapsayici)
+                          }
+                      }
+                  } catch (_: Exception) {
+                  } finally {
+                      ekranAcikMi = false
+                  }
+              }
+
+              override fun onDestroy() {
+                  pencereyiKapat()
+                  baglantiyiKapat()
+                  try { unregisterReceiver(usbReceiver) } catch (_: Exception) {}
+                  super.onDestroy()
+              }
+
+              override fun onBind(intent: Intent?): IBinder? = null
+          }
+          EOF
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alfa147-KapiUyari-3D-v7
+          path: app/build/outputs/apk/debug/app-debug.apk
